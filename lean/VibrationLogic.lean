@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 import FiniteRingReal
 
 /-! The all-size finite-ring theorem corresponding to Theorem 1 in the paper. -/

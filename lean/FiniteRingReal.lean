@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 import Mathlib.Data.Complex.Exponential
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Tactic

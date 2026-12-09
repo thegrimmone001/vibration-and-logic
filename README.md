@@ -16,14 +16,16 @@ Lean does not check the derivation or completeness of the Bethe spectrum, the pa
 Install [Elan](https://github.com/leanprover/elan) and Git. From the repository root:
 
 ```sh
-cd lean
-lake update
 lake exe cache get Mathlib/Data/Complex/Exponential.lean Mathlib/Topology/Order/IntermediateValue.lean Mathlib/Tactic.lean
 lake build
 ```
 
-The project uses Lean 4.19.0 and Mathlib v4.19.0. The verification log records the kernel-checked theorem statements' axiom dependencies.
+The project pins Lean 4.19.0 and Mathlib v4.19.0 in its toolchain and dependency lockfile. The verification log records the kernel-checked theorem statements' axiom dependencies.
 
 ## Technical feedback
 
 Specific corrections and replication reports are welcome in GitHub Issues. In particular: does the manuscript distinguish the finite-ring energy reference clearly enough from an infinite-volume scattering threshold? Is there a prior result that already gives the same all-ring-size comparison? If a Lean check fails, include the toolchain version, command, and error.
+
+## License
+
+The Lean proof source and its build configuration are under the [MIT license](LICENSE). The [manuscript and its source](paper/RIGHTS.md) are excluded. Mathlib and other dependencies retain their own licenses.

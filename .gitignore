@@ -1,4 +1,4 @@
-/lean/.lake/
+/.lake/
 /paper/*.aux
 /paper/*.log
 /paper/*.out
