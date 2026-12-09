@@ -22,6 +22,10 @@ lake build
 
 The project pins Lean 4.19.0 and Mathlib v4.19.0 in its toolchain and dependency lockfile. The verification log records the kernel-checked theorem statements' axiom dependencies.
 
+## Technical supplements
+
+- [Electron detector windows: four paths versus two](supplements/electron-detector-windows/README.md). A separate modeled benchmark with replay scripts, Lean-checked inequalities, and phase-noise and transmission sensitivity. It does not change the finite-ring manuscript or what that proof establishes.
+
 ## Technical feedback
 
 For private reviewer feedback, email [vibrationlogic@hughgalloway.com](mailto:vibrationlogic@hughgalloway.com).

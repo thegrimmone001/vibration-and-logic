@@ -1,0 +1,77 @@
+{
+  "scope": "ideal scalar far field, independent Gaussian phase jitter and bounded slit loss",
+  "eta": 0.760213717643091,
+  "RMS_degrees": 30,
+  "minimum_power_transmission_per_slit": 0.9,
+  "fixed_center_window_cap": 0.01,
+  "four_simple": {
+    "center_max": 0.009610923376213274,
+    "center_upper": 0.00961092360600791,
+    "target_min": 0.33692245541172217,
+    "target_lower": 0.33692244070486554,
+    "min_target_matrix_entry": 0.015310351203169042,
+    "basis_open_widths": [
+      0.075,
+      0.075,
+      0.075,
+      0.075
+    ],
+    "slit_centers": [
+      -0.25,
+      -0.08333333333333333,
+      0.08333333333333333,
+      0.25
+    ],
+    "prepared_amplitudes": [
+      0.5,
+      -0.5,
+      0.5,
+      -0.5
+    ]
+  },
+  "four_refined": {
+    "center_max": 0.009497087163861218,
+    "center_upper": 0.009497087393655852,
+    "target_min": 0.33767854780659506,
+    "target_lower": 0.33767853309973844,
+    "min_target_matrix_entry": 0.013989244637987026,
+    "basis_open_widths": [
+      0.075,
+      0.075,
+      0.075,
+      0.075
+    ],
+    "slit_centers": [
+      -0.248372,
+      -0.082788,
+      0.082788,
+      0.248372
+    ],
+    "prepared_amplitudes": [
+      0.47737719869842643,
+      -0.5216426076950033,
+      0.5216426076950033,
+      -0.47737719869842643
+    ]
+  },
+  "two_best_found_with_arbitrary_preparation": {
+    "center_max": 0.009992951001175567,
+    "center_upper": 0.009992951230970201,
+    "target_min": 0.11038895196952887,
+    "target_lower": 0.11038893726267227,
+    "min_target_matrix_entry": 0.006575884918349823,
+    "basis_open_widths": [
+      0.05181818181818182,
+      0.24818181818181817
+    ],
+    "slit_centers": [
+      -0.08375,
+      0.08375
+    ],
+    "prepared_amplitudes": [
+      0.9345230512584124,
+      -0.35590260840104376
+    ]
+  },
+  "universal_pair_upper_loose": 0.2718866108786611
+}
