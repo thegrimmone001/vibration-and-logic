@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{\bfseries Vibration + Logic\\[3pt]\large A Lean-verified finite-ring benchmark for two- and three-body binding}
+\author{Hugh Galloway}
+\date{9 December 2026 \quad | \quad Manuscript for peer review, v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the zero-momentum dimer and trimer branches of the attractive one-dimensional Bose gas on a periodic ring. Their symmetric Bethe rapidity sets give two scalar equations. For every positive dimensionless circumference, the equations have unique roots in their physical domains, and the trimer energy is below the sum of the dimer energy and the free zero-momentum particle's energy in the same normalization. We derive the leading finite-size correction and give strict Lean-verified gap intervals at six circumferences. At eight binding lengths the gap, in units of the infinite-volume dimer binding energy, is in $(2.99866980,2.99866981)$. This benchmark does not establish the existence or mass of a relativistic trimer in the Schwinger model.
+\end{abstract}
+\noindent\textbf{Keywords:} attractive Bose gas; Bethe ansatz; bound states; finite volume; Lean 4.
+
+\section{Motivation and contribution}
+A measured frequency can come from a nonlinear observation of an existing wave or indicate a separate dynamical excitation. For example, the field $\phi=A\cos u$ has only its fundamental, whereas $\cos(\beta\phi)=1-\beta^2 A^2(1+\cos 2u)/4+O(A^4)$ contains a second harmonic without any change to $\phi$. A bound state has an energy level of its own. This paper develops a finite-volume test for binding using an exactly solvable model.
+
+McGuire solved the attractive contact Hamiltonian on the line \cite{mcguire}. Calabrese and Caux treated the periodic Bethe quantization and finite-size corrections \cite{caux}. We do not claim a new integrable model or a new infinite-volume bound state. The contribution is an explicit all-circumference comparison for two specified branches, together with machine-checked finite-volume intervals and a clear separation between the contact result and its possible relativistic application.
+
+\section{Model and Bethe reduction}
+Let $\hbar=1$, particle mass $\mu>0$, coupling $g<0$, and ring circumference $L>0$. For periodic bosonic wavefunctions,
+\begin{equation}
+ H_N=-\frac{1}{2\mu}\sum_{j=1}^{N}\partial_{x_j}^2+
+      g\sum_{j<k}\delta(x_j-x_k).
+\end{equation}
+Define $\kappa=-\mu g/2$, $\ell=\kappa L$, and $B_2=\kappa^2/\mu$. On the line, the relative dimer wavefunction is proportional to $e^{-\kappa|x_1-x_2|}$. Its derivative jump at contact is $-2\kappa$ times its value. For the trimer, the symmetric function $\exp[-\kappa\sum_{j<k}|x_j-x_k|]$ satisfies the same pairwise derivative jumps. In the ordered sector $x_1<x_2<x_3$, its three logarithmic derivatives are $2\kappa,0,-2\kappa$. The kinetic term then gives energy $-4B_2$, compared with $-B_2$ for the dimer.
+
+The attractive Bethe equations are \cite[Eq.~(12)]{caux}
+\begin{equation}
+ e^{ik_j L}=\prod_{r\ne j}\frac{k_j-k_r-2i\kappa}{k_j-k_r+2i\kappa},
+ \qquad E=\frac{1}{2\mu}\sum_{j}k_j^2 .
+\end{equation}
+Set the rapidities to $\{i\kappa a,-i\kappa a\}$ for the dimer and $\{i\kappa q,0,-i\kappa q\}$ for the trimer. The equation at the positive imaginary rapidity is
+\begin{align}
+ d(a)e^{\ell a}&=1,&d(a)&=\frac{a-1}{a+1},\quad a>1,\label{dim}\\
+ t(q)e^{\ell q}&=1,&t(q)&=\frac{q-2}{q+2}\frac{q-1}{q+1},\quad q>2.\label{tri}
+\end{align}
+The equation at the negative imaginary rapidity is the reciprocal. For the central rapidity of the trimer, the factors are reciprocals and their product is 1. The energies are $-B_2 a^2$ and $-B_2 q^2$. Their difference, in units of $B_2$, is $G(\ell)=q^2-a^2$. The reference is the finite-ring dimer plus a free particle at rest, not the exact energy of an interacting dimer-particle scattering level in the ring.
+
+\section{All-circumference theorem}
+\begin{theorem}\label{rings}
+For every $\ell>0$, equations~\eqref{dim} and~\eqref{tri} have unique roots in their stated domains, and $q>a$. In particular $G(\ell)>0$.
+\end{theorem}
+\begin{proof}
+For $x>c>0$, the ratio $(x-c)/(x+c)$ is positive and strictly increasing: for $y>x$, its cross-products differ by $2c(y-x)>0$. Both weighted functions in \eqref{dim} and \eqref{tri} are therefore continuous and strictly increasing on their positive branches, and vanish at their left endpoints. Take $b=4+10/\ell$. Both unweighted factors at $b$ are at least $1/5$, while $e^{\ell b}\ge 1+\ell b>5$. The intermediate value theorem gives a root on each branch, and monotonicity gives uniqueness. If $a\le2$, then $q>a$ directly. If $a>2$, then $t(a)<d(a)$, so $t(a)e^{\ell a}<1=t(q)e^{\ell q}$, again implying $q>a$. Both roots are positive.
+\end{proof}
+
+\section{Large-ring correction and certified intervals}
+Set $a=1+\delta_a$ and $q=2+\delta_q$. The defining equations become
+\begin{align}
+ \delta_a&=(2+\delta_a)e^{-\ell(1+\delta_a)},\\
+ \delta_q&=\frac{(4+\delta_q)(3+\delta_q)}{1+\delta_q}\,e^{-\ell(2+\delta_q)} .
+\end{align}
+For $\ell\ge1$, both roots are below 4, since $d(4)=3/5$, $t(4)=1/5$, and $e^4>5$. The prefactors are bounded, giving $\delta_a=O(e^{-\ell})$ and $\delta_q=O(e^{-2\ell})$. Now $0\le1-e^{-y}\le y$ for $y\ge0$ controls the change in the exponential due to each root shift. Expanding the smooth prefactors at zero gives
+\begin{align}
+ a&=1+2e^{-\ell}+O(\ell e^{-2\ell}),&
+ q&=2+12e^{-2\ell}+O(\ell e^{-4\ell}),\\
+ G(\ell)&=3-4e^{-\ell}+O(\ell e^{-2\ell}).\label{asy}
+\end{align}
+The leading correction to the gap is controlled by the dimer. Converging the trimer energy alone does not control the error in the reference gap. The proof package also checks a less sharp, non-asymptotic bound for every $\ell\ge1$:
+\begin{equation}
+ |G(\ell)-3|\le 9e^{-\ell}+108e^{-2\ell}.
+\end{equation}
+Indeed, the root equations and monotonicity give $1<a<2$ and $2<q<4$ on this range. Hence $a-1\le 3e^{-\ell}$ and $q-2\le18e^{-2\ell}$, since $(q+1)/(q-1)\le3$. Multiply these bounds by $a+1<3$ and $q+2<6$ respectively and use the triangle inequality.
+
+\begin{table}[htb]
+\centering
+\begin{tabular}{rll}
+\hline
+$\ell$ & Strict lower bound on $G(\ell)$ & Strict upper bound on $G(\ell)$\\
+\hline
+2  & 3.19673310 & 3.19673311\\
+4  & 2.94943366 & 2.94943367\\
+6  & 2.99061629 & 2.99061630\\
+8  & 2.99866980 & 2.99866981\\
+10 & 2.99981864 & 2.99981865\\
+12 & 2.99997542 & 2.99997543\\
+\hline
+\end{tabular}
+\caption{Six strict finite-ring bounds. Decimals denote exact rationals.}\label{bounds}
+\end{table}
+For Table~\ref{bounds}, rational brackets on the roots are checked using
+\begin{equation}
+ S_{72}(x)\le e^x\le S_{72}(x)+2x^{73}/73!,
+ \qquad S_{72}(x)=\sum_{j=0}^{72}x^j/j!,\quad 0\le x\le37.
+\end{equation}
+The lower bound discards nonnegative terms. After the first omitted term, the ratios of successive terms are at most $x/74\le1/2$, so a geometric tail gives the upper bound. Positive rational factors preserve inequalities. Opposite endpoint signs yield real roots by continuity. Squaring positive bracket endpoints and subtracting them in opposite orders encloses the energy gap. No rounded calculations enter the certificate.
+
+\section{Observable selection and a relativistic test}
+For a finite system with energy eigenbasis $H|n\rangle=E_n|n\rangle$, the expectation of an observable $A$ in state $\rho$ is
+\begin{equation}
+ \langle A\rangle_t=\sum_{n,m}\rho_{mn}A_{nm}e^{i(E_n-E_m)t/\hbar}.
+\end{equation}
+Energy gaps give possible frequencies. The coefficients determine whether those lines appear. With a conserved unitary involution $P$, write $P|n\rangle=p_n|n\rangle$ and $PAP=\eta A$ for signs $p_n,\eta$. Then $A_{nm}=\eta p_np_m A_{nm}$. A negative product forces the matrix element to vanish.
+
+A possible application is the $1+1$ dimensional Schwinger model at weak positive fermion mass $m_f$ and $\theta=0$. The massless-fermion theory has a massive bosonic excitation with $M_0=|e|/\sqrt{\pi}$ \cite{schwinger}. In the massive theory the bosonized interaction potential includes $-\lambda:\cos(\beta\phi):$ with $\beta=2\sqrt{\pi}$ and $\lambda=e^\gamma M_0m_f/(2\pi)$ in the $M_0$ normal-ordering convention \cite{adam2}. The quartic term is negative. In the leading nonrelativistic decomposition $\phi\simeq(e^{-i\mu t}\psi+e^{i\mu t}\psi^\dagger)/\sqrt{2\mu}$, six number-preserving terms from the quartic lead to $g=-\lambda\beta^4/(8\mu^2)$. This contact limit predicts a trimer below the dimer-plus-boson reference by $3B_2$ on the infinite line.
+
+The full Schwinger model does not conserve boson number, and the effective calculation does not decide its spectrum. A relativistic calculation by Adam reports a near-three-boson resonance above the boson-dimer threshold \cite{adam3}. The two computations need not identify the same pole. At $\theta=0$, the odd candidate cannot decay into two fundamental bosons, an even channel; a dimer plus a fundamental boson is odd and is allowed if energetically accessible. A test in the full model should vary the volume and ultraviolet cutoff separately, then decrease $m_f/\mu$. A discrete odd level remaining below $\mu+M_2$ and approaching $(\mu+M_2-M_3)/(2\mu-M_2)=3$ would support the contact prediction. A level merging into boson-dimer scattering states would not.
+
+\section{Reproducibility and proof scope}
+The supplement supplies \texttt{VibrationLogic.lean} and \texttt{FiniteRingReal.lean}, checked with Lean 4.19.0 and Mathlib v4.19.0. The formal results cover the real root equations, Theorem~\ref{rings}, the six intervals, the explicit large-ring error envelope, and the algebraic parity cancellation. The use of the Bethe equations as the model input, spectral completeness, the asymptotic calculation \eqref{asy}, and the connection to the Schwinger theory are outside the formal proof. No experimental data were used. The manuscript and code were prepared with AI assistance and are supplied for human review. This draft has not been submitted or peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{mcguire} J.~B. McGuire, Study of Exactly Soluble One-Dimensional $N$-Body Problems, \textit{J. Math. Phys.} \textbf{5}, 622--636 (1964). \href{https://doi.org/10.1063/1.1704156}{doi:10.1063/1.1704156}.
+\bibitem{caux} P. Calabrese and J.-S. Caux, Dynamics of the attractive 1D Bose gas: analytical treatment from integrability, \textit{J. Stat. Mech.}, P08032 (2007). \href{https://arxiv.org/abs/0707.4115}{arXiv:0707.4115}.
+\bibitem{schwinger} J. Schwinger, Gauge Invariance and Mass. II, \textit{Phys. Rev.} \textbf{128}, 2425--2429 (1962). \href{https://doi.org/10.1103/PhysRev.128.2425}{doi:10.1103/PhysRev.128.2425}.
+\bibitem{adam2} C. Adam, Improved vector and scalar masses in the massive Schwinger model, \textit{Phys. Lett. B} \textbf{555}, 132--137 (2003). \href{https://arxiv.org/abs/hep-th/0212171}{arXiv:hep-th/0212171}.
+\bibitem{adam3} C. Adam, The three-boson bound state in the massive Schwinger model, \textit{Czech. J. Phys.} \textbf{48}, 1013--1023 (1998). \href{https://arxiv.org/abs/hep-th/9610050}{arXiv:hep-th/9610050}.
+\end{thebibliography}
+\end{document}
