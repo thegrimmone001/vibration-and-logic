@@ -28,4 +28,4 @@ Specific corrections and replication reports are welcome in GitHub Issues. In pa
 
 ## License
 
-The Lean proof source and its build configuration are under the [MIT license](LICENSE). The [manuscript and its source](paper/RIGHTS.md) are excluded. Mathlib and other dependencies retain their own licenses.
+The Lean proof source and its build configuration are under the [MIT license](LICENSE) ([scope](LICENSE-SCOPE.md)). The [manuscript and its source](paper/RIGHTS.md) are excluded. Mathlib and other dependencies retain their own licenses.
