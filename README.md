@@ -24,7 +24,9 @@ The project pins Lean 4.19.0 and Mathlib v4.19.0 in its toolchain and dependency
 
 ## Technical feedback
 
-Specific corrections and replication reports are welcome in GitHub Issues. In particular: does the manuscript distinguish the finite-ring energy reference clearly enough from an infinite-volume scattering threshold? Is there a prior result that already gives the same all-ring-size comparison? If a Lean check fails, include the toolchain version, command, and error.
+For private reviewer feedback, email [vibrationlogic@hughgalloway.com](mailto:vibrationlogic@hughgalloway.com).
+
+Specific corrections and replication reports are welcome in [GitHub Issues](https://github.com/thegrimmone001/vibration-and-logic/issues). In particular: does the manuscript distinguish the finite-ring energy reference clearly enough from an infinite-volume scattering threshold? Is there a prior result that already gives the same all-ring-size comparison? If a Lean check fails, include the toolchain version, command, and error.
 
 ## License
 
